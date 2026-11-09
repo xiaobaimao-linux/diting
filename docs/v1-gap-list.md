@@ -41,6 +41,14 @@
 4. **G9 降级实现**：`lsm/inode_setattr` 钩子（ATTR_SIZE 过滤，约 30 行 BPF + 用户态映射），
    W7 D2 决策排 W10 后。
 5. **RSS 瘦身**：降监视项（W6 实测 138.2MB 无增长，红线 150MB，超 145MB 再立项）。
+6. **G27 CIS 报告缺合规免责声明**（W11 S1 发布日合规检查发现）：`diting cis report`
+   生成的 HTML/JSON/text 报告内未嵌入"输出为测评辅助证据，不构成法定测评结论"声明
+   （免责声明已就位：README、docs/cis-baseline-v1.md、docs/cis-report-format-v1.md、
+   docs/brand.md、docs/prd.md）。修复为报告模板加一行静态文案，排 v1.0.1。
+7. **G28 文档口径与 install.sh 前置检测不一致**（W11 S1 demo 录制发现）：README/CHANGELOG
+   称"唯一系统依赖 libelf/zlib"，但 install.sh 前置检测在极简 ubuntu:24.04 容器实测列出
+   5 个运行库缺失（libcurl4/libelf1/libfmt9/libsqlite3-0/libyaml-cpp0.8）——真实
+   Ubuntu Server 镜像多已自带故未暴露；文档口径需改为与前置检测一致，排 v1.0.1。
 
 ## 4. W8–W14 逐周计划（每周一句话）
 

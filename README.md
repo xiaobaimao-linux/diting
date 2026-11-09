@@ -1,13 +1,36 @@
-# 谛听（Diting）
-**基于 eBPF 的 Linux 主机安全监控 Agent：内核级文件完整性监控（FIM）+ 全量运行时遥测 + AI 工作负载防护**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dt-white.png">
+    <img src="docs/assets/logo-dt.png" width="96" alt="谛听 Diting logo">
+  </picture>
+</p>
 
-> eBPF-based Linux host security agent: File Integrity Monitoring (FIM),
+# 谛听（Diting）· Diting Sensor
+
+> **给云服务器和 AI 集群装上内核级的耳朵。**
+> 谛听是一个基于 eBPF 的 Linux 主机安全探针：听得见进程、文件、网络、GPU 和模型文件的动静，辨得出真假，轻到可以忽略。
+>
+> *An eBPF-based host security sensor for cloud servers and AI clusters — File Integrity Monitoring (FIM),
 > full runtime telemetry (process / network / privilege / namespace events),
 > GPU & AI workload protection for private LLM clusters — near-zero overhead,
-> event-driven, MITRE ATT&CK mapped.
+> event-driven, MITRE ATT&CK mapped.* **[English README](README.en.md)**
+
+![30 秒演示：安装谛听探针 → cat /etc/shadow → 收到 critical 告警](docs/release-assets/demo-30s.gif)
+
+## 实测数字（v1.0.0，云上稳态）
+
+| 指标 | 实测值 |
+|------|--------|
+| 内存占用 RSS | 138.3 MB（红线 150 MB） |
+| CPU 稳态均值 | 0.88% |
+| 长稳验证 | 133.2 小时连续运行，零重启、零丢包（双机：Ubuntu 24.04 / kernel 6.8 与 22.04 / 5.15） |
+| 攻击用例自检 | 36 个内置攻击用例，双机安装矩阵 72/72 全绿 |
+| 全新安装耗时 | 0.78 s（预编译 tarball，解压即装） |
+| 检测规则 | DSL 规则 30 条，覆盖 ATT&CK 执行/持久化/防御规避/提权/凭据访问/挖矿六类 |
+| 合规检查 | CIS 基线 40 项，等保 2.0 映射（输出为测评辅助证据，不构成法定测评结论） |
 
 适配等保2.0、服务器运维、工控、容器安全、云主机与 AI 工作负载防护场景。
-项目正从「eBPF LSM FIM 工具」演进为「云安全与 AI 安全监控 Agent」。
+项目正从「eBPF LSM FIM 工具」演进为「云安全与 AI 安全监控探针」。
 
 ## 核心功能
 
@@ -18,7 +41,7 @@
 - **资产清点**：五类主机资产落库 + AI 资产发现——GPU 统一接口（NVIDIA 已适配，昇腾/海光预留）、模型文件识别（扩展名+魔数双判）、AI 进程三特征识别（cmdline / maps / 环境变量）
 - **告警降噪与外发**：四级 severity + min_level 路由 + 静默窗口 + 外发侧窗口聚合（实测降幅 99.88%，落库逐条不受影响），钉钉/异步 webhook 渠道，失败重试不影响落库
 - **合规交付**：HTML 审计报表、告警历史查询、事件汇总导出
-- **低资源开销**：事件驱动无轮询，遥测开关默认关闭、对既有功能零影响；10k/s 事件零丢失，常态 CPU 均值 0.57%、RSS 峰值 139MB（全功能口径）
+- **低资源开销**：事件驱动无轮询，遥测开关默认关闭、对既有功能零影响；云上稳态 CPU 0.88%、RSS 138.3MB（红线 150MB），133.2h 零重启零丢包
 
 ## 安装与快速上手
 

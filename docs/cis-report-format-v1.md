@@ -1,5 +1,7 @@
 # CIS 基线报告导出格式契约 v1
 
+> **合规免责声明**：`diting cis report` 导出的全部报告为测评辅助证据，不构成法定测评结论。
+
 `diting cis report` 自 schema_version=1 起支持 `--format text|json|html` 与 `--out <文件>`：
 
 - `--format text`（默认）：终端表格，行为与旧版一致；指定 `--out` 时表格写入文件。
